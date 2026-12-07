@@ -1,27 +1,31 @@
+#!/usr/bin/env python3
+"""Bitcoin Christmas Day 2026 price-call forecast.
+
+Writes the forecast text to /output/entry.txt and prints it.
+"""
+
 import os
 
 ENTRY = (
-    "BTC $47,910 (Dec 7), +18% off Dec 5 low $40,833. AI-encryption (quantum) scare AI firms played down. "
-    "Short-covering, not spot demand: $498M/24h liquidated, 60% shorts, funding -0.010%/8h. "
-    "Spot ETFs bled record $6.2B in Nov, but 2026 outflows only $5.79B; Jan-Oct +$410M. "
-    "IBIT $5.24B, 84% of Nov: concentration, not one seller. "
-    "Exits -$423.5M (Nov 30) -> -$314.4M (Dec 1), 10th straight day. "
-    "Halving Apr 2024: 450 BTC/day, 8,100 BTC ~$388M by Dec 25; Nov outflows ~287 days' supply. "
-    "Dec 8-9 FOMC 96.6% +25 bps under Chair Warsh; Dec 10 CPI, 5.05% 10y yield decide. "
-    "In-line hike clears Dec 5 event risk; relief runs part-way, capped by outflows if CPI tame, exits fade. "
-    "Wrong <$40,833 on +50 bps/hot CPI, >$56,000 on net inflows. "
-    "Call: $50,500 Christmas Day 2026, $44,000-$56,000, 57% confidence."
+    "BTC $47,910 Dec 7, +18% off Dec 5 low $40,833; AI firms downplayed quantum "
+    "scare. Bounce is short-covering: $498M liquidated 24h, 60% shorts, funding "
+    "-0.010%/8h. ETFs bled a record $6.2B in Nov, but 2026 outflows $5.79B, Jan-Oct netted "
+    "+$410M; IBIT $5.24B, 84% of Nov - concentration, not one seller. Exits eased: -$423.5M Nov 30, "
+    "-$314.4M Dec 1. Halving: 450 BTC/day; 8,100 BTC (~$388M) by Dec 25; Nov "
+    "outflows ~287 days of supply. Deribit Dec 25 expiry: 202,618 BTC OI, 77% IV, "
+    "half-sigma $43,500-$51,600; $51,833 caps rally. FOMC Dec 8-9: 96.6% for +25 "
+    "bps (Warsh); Dec 10 CPI decides. In-line hike clears Dec 5 risk; relief runs "
+    "part-way if CPI tame. Wrong below $40,833 on +50 bps/hot CPI; above $56,000 on "
+    "inflows. Call: $50,500 Christmas Day 2026, $44,000-$56,000, 57% confidence."
 )
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
     print(ENTRY)
-    print("CHARACTERS:", len(ENTRY))
+    print(f"[chars: {len(ENTRY)}]")
 
 
 if __name__ == "__main__":
